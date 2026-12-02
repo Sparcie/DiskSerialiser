@@ -1,0 +1,31 @@
+------------------------------------------------------------------------
+r5 | andrew | 2026-11-29 16:49:16 +1100 (Sun, 29 Nov 2026) | 6 lines
+
+Corrected compile issues for Xmodem and Ymodem 
+
+Have written a disk unit for reading hard disks by sector - will make a dump tool to test it.
+
+If it works we can build the program that reads a disk sector by sector and transfers the data via serial via X/Ymodem. 
+I might include a raw format/hexdump format over serial.
+------------------------------------------------------------------------
+r4 | andrew | 2026-11-22 16:55:04 +1100 (Sun, 22 Nov 2026) | 1 line
+
+Some corrections to xmodem.pas and an implementation of Ymodem. Haven't tested either yet.
+------------------------------------------------------------------------
+r3 | andrew | 2026-11-21 16:18:43 +1100 (Sat, 21 Nov 2026) | 3 lines
+
+Implemented Xmodem protocol - as it seems to be the baseline of file transport over serial. It's supported even by the terminal program in windows 3.x
+
+I will look at also implementing Ymodem and perhaps Zmodem as these are a bit more capable and have less speed loss to overhead.
+------------------------------------------------------------------------
+r2 | andrew | 2026-11-15 21:25:09 +1100 (Sun, 15 Nov 2026) | 4 lines
+
+Fixed a bunch of logical errors and the interrupt mechanism.
+
+I've tested this with a test program on real hardware up to 19200 baud with hardware flow control and a null modem cable.
+It has worked reasonably well so I'd say it's time to build the Xmodem layer.
+------------------------------------------------------------------------
+r1 | andrew | 2026-11-14 17:03:28 +1100 (Sat, 14 Nov 2026) | 1 line
+
+Initial work on the serial unit - it's untested at the moment.
+------------------------------------------------------------------------
