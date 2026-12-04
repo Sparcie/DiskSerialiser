@@ -1,4 +1,12 @@
 ------------------------------------------------------------------------
+r6 | andrew | 2026-12-04 11:22:17 +1100 (Fri, 04 Dec 2026) | 5 lines
+
+I've tested the DISK.PAS unit and have found that it works on two different machines in my target hardware - so that's
+good news.
+
+I've made a start on the main program - so far I have made a command line parser and a function for setting up the com port
+Still quite a bit of work to do.
+------------------------------------------------------------------------
 r5 | andrew | 2026-11-29 16:49:16 +1100 (Sun, 29 Nov 2026) | 6 lines
 
 Corrected compile issues for Xmodem and Ymodem 

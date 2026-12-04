@@ -31,7 +31,7 @@ procedure probe(d : byte; var g :hdd);
 {reads a sector. - it's up to you to make sure the location
  of the sector is within the geometry of the drive
  returns false if there is in error (after some retries)}
-function readSector(d : byte; l : hdd; var data: sector):boolean;
+function readSector(d : byte; cylinder: word; head,sector : byte; var data: sector):boolean;
 
 implementation
 
@@ -63,16 +63,16 @@ begin
 end;
 
 {reads a sector.}
-function readSector(d :byte;  l : hdd; var data: sector):boolean;
+function readSector(d :byte; cylinder: word; head,sector : byte; var data: sector):boolean;
 var
    c,h,s  : byte;
    retry  : byte;
    status : byte;
 begin
    readSector := true;
-   h:= l.heads;
-   c:= l.cylinders and $FF;
-   s:= l.sectors or ((l.cylinders and $300) shr 2);
+   h:= head;
+   c:= cylinder and $FF;
+   s:= sector or ((cylinder and $300) shr 2);
    d := d or $80; { add bit to indicate it's a hard drive }
    retry := 5; {number of retries}
    while retry > 0 do
