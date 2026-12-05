@@ -190,18 +190,21 @@ begin
       dec(retry);
       error := false; { variable to check for timeouts }
       { send the header }
-      error := sendByte(soh) or sendByte(block) or sendByte(not(block));
+      error := sendByte(soh);
+      error := error or sendByte(block);
+      error := error or sendByte(not(block));
       {send the data }
       for i:= 1 to 128 do
 	 error := error or sendByte(p[i]);
       {send the CRC}
-      error := error or sendByte(hi(crc)) or sendByte(lo(crc));
+      error := error or sendByte(hi(crc));
+      error := error or sendByte(lo(crc));
 
       if (error) then
       begin {we've had issues sending the data - we should probably cancel }
 	 retry := 0;
 	 { send two cancel signals }
-         error := sendByte(can) or sendByte(can);
+         error := sendByte(can) or sendByte(can); { both the same byte! }
          sendPacket128 := false;
          exit;
       end;
@@ -251,12 +254,15 @@ begin
       dec(retry);
       error := false; { variable to check for timeouts }
       { send the header }
-      error := sendByte(stx) or sendByte(block) or sendByte(not(block));
+      error := sendByte(stx);
+      error := error or sendByte(block);
+      error := error or sendByte(not(block));
       {send the data }
       for i:= 1 to 1024 do
 	 error := error or sendByte(p[i]);
       {send the CRC}
-      error := error or sendByte(hi(crc)) or sendByte(lo(crc));
+      error := error or sendByte(hi(crc));
+      error := error or sendByte(lo(crc));
 
       if (error) then
       begin {we've had issues sending the data - we should probably cancel }

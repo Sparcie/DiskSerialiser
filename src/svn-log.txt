@@ -1,4 +1,14 @@
 ------------------------------------------------------------------------
+r8 | andrew | 2026-12-05 23:58:31 +1100 (Sat, 05 Dec 2026) | 3 lines
+
+I have fixed some bugs with Xmodem - basically the boolean evaluation was the opposite of what I expected so bytes went out of order which screwed things up.
+
+Still testing to do.
+------------------------------------------------------------------------
+r7 | andrew | 2026-12-05 17:23:30 +1100 (Sat, 05 Dec 2026) | 1 line
+
+Written the remaining code needed for the utility - need to test it out to see how it goes.
+------------------------------------------------------------------------
 r6 | andrew | 2026-12-04 11:22:17 +1100 (Fri, 04 Dec 2026) | 5 lines
 
 I've tested the DISK.PAS unit and have found that it works on two different machines in my target hardware - so that's

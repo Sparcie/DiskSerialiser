@@ -38,13 +38,17 @@ function initiate:boolean;
 
 { sends a packet of data to the remote host - retransmitting if necessary
   returns false on an error (timeout or cancel signal)  true if successful.}
-function sendPacket(p :  packet):boolean;
+function sendPacket(var p :  packet):boolean;
 
 {ends the transmission part way through }
 procedure cancel;
 
 { ends the transmission - sends EOT and waits for an ACK }
 procedure endOfTransmission;
+
+{crc calculation functions - in case you want to test them }
+function crc16(var p : packet): word;
+function crc8(var p : packet):byte;
 
 implementation
 
@@ -62,7 +66,7 @@ var
    block    : byte; {the block number for xmodem (this is cyclic but starts at 1)}
 
 {caclulate 8 bit checksum - simple checksum}
-function crc8(p : packet):byte;
+function crc8(var p : packet):byte;
 var
    total : word;
    i	 : byte;
@@ -70,11 +74,11 @@ begin
    total:=0;
    for i:= 1 to 128 do
       total := total + p[i];
-   crc8 := lo(total); {just want the low 8 bits}   
+   crc8 := lo(total); {just want the low 8 bits}
 end;
 
 { calculate 16 bit CRC - bit more complex }
-function crc16(p : packet): word;
+function crc16(var p : packet): word;
 var
    result : word;
    i,c	  : word; { loop counters }
@@ -131,7 +135,7 @@ end;
 { sends a packet of data to the remote host - retransmitting if necessary
   returns false on an error (timeout or cancel signal)  true if successful.
   the transmission is terminated if false }
-function sendPacket(p :  packet):boolean;
+function sendPacket(var p :  packet):boolean;
 var
    crc	   : word;
    retry   : word;
@@ -145,6 +149,8 @@ begin
    done := false;
    sendPacket := true;
 
+   flushRecv;
+
    {get CRC }
    if usecrc16 then
       crc := crc16(p)
@@ -157,13 +163,18 @@ begin
       dec(retry); { decrement retry count }
       error := false; { boolean to check for timeouts etc in sending data. }
       {send the header }
-      error := sendByte(soh) or sendByte(block) or sendByte(not(block));
+      error := sendByte(soh);
+      error := error or sendByte(block);
+      error := error or sendByte(not(block));
       {send the data}
       for i:= 1 to 128 do
 	 error := error or sendByte(p[i]);
       {send the crc }
       if usecrc16 then
-	 error := error or sendByte(hi(crc)) or sendByte(lo(crc))
+      begin
+	 error := error or sendByte(hi(crc));
+         error := error or sendByte(lo(crc))
+      end
       else
 	 error := error or sendByte(lo(crc));
 
@@ -182,6 +193,8 @@ begin
       timeout := 3;
       while ((timeout>0) and recvByte(b)) do
 	 dec(timeout);
+
+      {writeln('response ',b, ' block ', block,' not block ',not(block));}
 
       {check the response}
       case b of

@@ -51,6 +51,7 @@ procedure closeCom;
 
 { utility function to see how many bytes are waiting in the buffer }
 function recvSize: word;
+procedure flushRecv;
 
 { Receive function - these block until the timeout. The return value indicates if the timeout was hit. }
 function recvByte(var b : byte):boolean;
@@ -100,6 +101,14 @@ begin
    recvSize := head - tail;
    if tail > head then
       recvSize := head + (2048 - tail);   
+end;
+
+{empty the recv buffer}
+procedure flushRecv;
+begin
+   tail := head;
+   if flowCon = 1 then
+      port[comport + 4] := port[comport + 4] or $02;
 end;
 
 {functions to help with determining timeouts - one gets the current counter }
@@ -163,6 +172,8 @@ begin
    iir := port[ comport +2 ];
    while ((iir and $01) = 0) do
    begin
+      if (iir = $6) then data := port[comport + 5]; {frame errors, overrun, etc}
+      if (iir = $0) then data := port[comport + 6]; {modem status changed MSR }
       if (iir = $4) then { data ready to receive }
       begin
 	 data := port[comport]; { read the incomming data }
@@ -397,7 +408,6 @@ begin
 
    { after all that send the data to the UART }
    port[comport] := b;
-   
 end;
 
 function sendChar(c : char):boolean;
