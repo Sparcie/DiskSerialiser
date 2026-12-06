@@ -50,7 +50,7 @@ end;
 procedure updateProgress(c : word; h,s:byte) ;
 begin
    gotoxy(1,wherey);
-   write(' C:',c,' H:',h,' S:',s);
+   write(' C:',c,' H:',h,' S:',s,'   ');
 end;
 
 
@@ -253,8 +253,8 @@ begin
 	       halt(0);
 	    end;
       remaining := remaining - 2;
-      gotoxy(1,wherex);
-      writeln(' C:',c,' H:',h,' S:',s,' remaining sectors', remaining);
+      gotoxy(1,wherey);
+      writeln(' C:',c,' H:',h,' S:',s,' remaining sectors: ', remaining, '    ');
    end;
    {check if there is an odd sector to send by itself }
    if remaining = 1 then
@@ -462,6 +462,9 @@ begin
    commandLine;
    initSerial;
    checkhdd;
+   writeln;
+   writeln(' Type Q to terminate transmission');
+   writeln;
    case protocol of
      0 : sendRaw;
      1 : sendHex;
