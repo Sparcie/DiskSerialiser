@@ -1,4 +1,16 @@
 ------------------------------------------------------------------------
+r11 | andrew | 2026-12-07 23:29:36 +1100 (Mon, 07 Dec 2026) | 1 line
+
+Minor fix to Ymodem progress display - had a writeln instead of just write.
+------------------------------------------------------------------------
+r10 | andrew | 2026-12-07 23:10:33 +1100 (Mon, 07 Dec 2026) | 5 lines
+
+After running a long Ymodem transfer found that the session wasn't terminating on the receiver side.
+
+did some reading and found Ymodem expects a batch of files, you have to send a null packet to tell it that was the last file.
+
+I've added code to do this and will give it a test on a smaller hdd.
+------------------------------------------------------------------------
 r9 | andrew | 2026-12-06 11:32:50 +1100 (Sun, 06 Dec 2026) | 4 lines
 
 Some fixes for the display output.

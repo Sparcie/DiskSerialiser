@@ -254,7 +254,7 @@ begin
 	    end;
       remaining := remaining - 2;
       gotoxy(1,wherey);
-      writeln(' C:',c,' H:',h,' S:',s,' remaining sectors: ', remaining, '    ');
+      write(' C:',c,' H:',h,' S:',s,' remaining sectors: ', remaining, '    ');
    end;
    {check if there is an odd sector to send by itself }
    if remaining = 1 then

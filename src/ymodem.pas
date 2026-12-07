@@ -310,6 +310,7 @@ var
    timeout : word;
    retry   : word;
    b	   : byte;
+   p	   : packet128;
 begin
    retry := 10;
    while (retry>0) do
@@ -319,9 +320,23 @@ begin
       while ((timeout>0) and recvByte(b)) do
 	 dec(timeout);
 
-      if b = ack then exit;
+      if b = ack then retry := 1;
       dec(retry);
    end;
+   {check to see if the receiver expects another file }
+   {it will send C characters }
+   timeout := 3;
+   while ((timeout>0) and recvByte(b)) do
+      dec(timeout);
+   if b = ord('C') then
+   begin
+      for b:= 1 to 128 do
+	 p[b] := 0;
+      block := 0;
+      if not(sendPacket128(p)) then
+	 writeln('could not send batch termination packet');
+   end;
+   writeln('Ymodem session ended');
 end;
 
 begin
